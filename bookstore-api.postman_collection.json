@@ -1,0 +1,405 @@
+{
+    "info": {
+        "name": "BookShelf API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000/api"
+        },
+        {
+            "key": "genre_id",
+            "value": "1"
+        },
+        {
+            "key": "book_id",
+            "value": "1"
+        }
+    ],
+    "item": [
+        {
+            "name": "Genres",
+            "item": [
+                {
+                    "name": "Listar todos os gêneros",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/genres",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar gênero",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Horror\",\n  \"description\": \"Ficção de terror e suspense\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/genres",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar gênero (sem descrição)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Romance\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/genres",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres"]
+                        }
+                    }
+                },
+                {
+                    "name": "Exibir gênero",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/genres/{{genre_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres", "{{genre_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Atualizar gênero",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Fiction (Updated)\",\n  \"description\": \"Descrição atualizada do gênero\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/genres/{{genre_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres", "{{genre_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Excluir gênero",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/genres/{{genre_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres", "{{genre_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "[Bônus] Listar livros do gênero",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/genres/{{genre_id}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres", "{{genre_id}}", "books"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Books",
+            "item": [
+                {
+                    "name": "Listar todos os livros",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 1,\n  \"title\": \"Dom Casmurro\",\n  \"author\": \"Machado de Assis\",\n  \"pages\": 256,\n  \"status\": \"to_read\",\n  \"rating\": null\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro (status reading)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 2,\n  \"title\": \"Fundação\",\n  \"author\": \"Isaac Asimov\",\n  \"pages\": 244,\n  \"status\": \"reading\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro (com rating)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 3,\n  \"title\": \"O Senhor dos Anéis\",\n  \"author\": \"J.R.R. Tolkien\",\n  \"pages\": 1178,\n  \"status\": \"finished\",\n  \"rating\": 5\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Exibir livro",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/books/{{book_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["books", "{{book_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Atualizar livro",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"finished\",\n  \"rating\": 4\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books/{{book_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["books", "{{book_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Excluir livro",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/books/{{book_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["books", "{{book_id}}"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Validações (erros esperados)",
+            "item": [
+                {
+                    "name": "Criar gênero sem nome (422)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"description\": \"Sem nome\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/genres",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro com genre_id inválido (422)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 9999,\n  \"title\": \"Livro Inválido\",\n  \"author\": \"Autor\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro com rating inválido (422)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 1,\n  \"title\": \"Livro Teste\",\n  \"author\": \"Autor\",\n  \"rating\": 10\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar livro com status inválido (422)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"genre_id\": 1,\n  \"title\": \"Livro Teste\",\n  \"author\": \"Autor\",\n  \"status\": \"invalido\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/books",
+                            "host": ["{{base_url}}"],
+                            "path": ["books"]
+                        }
+                    }
+                },
+                {
+                    "name": "Gênero inexistente (404)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/genres/9999",
+                            "host": ["{{base_url}}"],
+                            "path": ["genres", "9999"]
+                        }
+                    }
+                },
+                {
+                    "name": "Livro inexistente (404)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/books/9999",
+                            "host": ["{{base_url}}"],
+                            "path": ["books", "9999"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
